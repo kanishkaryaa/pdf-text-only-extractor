@@ -1,0 +1,111 @@
+-----------------------------------------
+PDF TEXT EXTRACTION SCRIPT
+-----------------------------------------
+
+Author: Kanishk Arya
+File: extract_text_pdf.py
+Platform: Windows/macOS
+Python Version: 3.8+
+Dependencies: pdfplumber (install via pip)
+Output Encoding: UTF-8
+
+-----------------------------------------
+1. PURPOSE
+-----------------------------------------
+This script extracts text only from specific pages
+of a PDF file. It preserves the exact order of 
+characters and lines while ignoring non-text elements
+such as images, tables and formatting.
+
+It is useful for cases where you only need textual
+content, such as lists, summaries, or text-based tables
+of contents.
+
+-----------------------------------------
+2. REQUIREMENTS
+-----------------------------------------
+- Python 3.8 or newer
+- Internet access for one time dependency installation
+- A PDF file containing text data
+
+To install the required library, open the terminal and run:
+    pip install pdfplumber
+
+-----------------------------------------
+3. FOLDER STRUCTURE
+-----------------------------------------
+All files should be placed in the same directory.
+
+Example:
+    pdf_extract/
+        |---extract_text_pdf.py
+        |---index.pdf 
+        |---documentation.txt 
+        |---output.txt 
+
+-----------------------------------------
+4. HOW TO RUN 
+-----------------------------------------
+Open the terminal app (Windows command prompt 
+or macOS Terminal), navigate to the folder containing 
+the script and PDF, and run:
+
+    python extract_text_pdf.py <input.pdf> <output.txt> <page1>[<page2> ...]
+
+Example:
+    python extract_text_pdf.py index.pdf output 2 3 5
+
+This extracts texts from pages 2, 3 and 5 of file "index.pdf"
+and saves it into "output.txt"
+
+-----------------------------------------
+5. OUTPUT DETAILS
+-----------------------------------------
+- The output file will be a plain UTF-8 encoded text file.
+- Each selected page's content is seperated by one blank line.
+- The order of pages and text is preserved exactly as in the PDF.
+
+Example output:
+    Contents 
+    1. Introduction
+    2. Data Overview
+    3. Results
+    4. Discussion
+    5. Conclusion
+
+-----------------------------------------
+6. COMMAND-LINE ARGUMENTS
+-----------------------------------------
+Argument    |   Description
+------------|----------------------------
+<input.pdf> | Path to the source PDF file(must exist)
+<output.txt>| Path where the text will be saved
+<pageN>     | One or more page numbers to extract(1-indexed)
+
+Example with multiple pages:
+    python extract_text_pdf.py myfile.pdf notes.txt 1 2 6 7
+
+-----------------------------------------
+7. ERROR HANDLING
+-----------------------------------------
+- If a page number is invalid (e.g., higher than total pages),
+ the script prints a warning and skips that page. 
+- If no text is found on a page, it safely adds a blank entry.
+- If no arguments are missing, usage instructions are displayed.
+
+-----------------------------------------
+8. NOTES
+-----------------------------------------
+- Works best with text-based PDFs (not scanned images).
+- For scanned PDFs, OCR tools like Tesseract are needed.
+- You can specify as many pages as you want.
+
+-----------------------------------------
+9. VERSION HISTORY
+-----------------------------------------
+v1.0    |   Initial release with page-based EXTRACTION
+v1.1    | Added invalid page handling and clean UTF-8 output
+
+-----------------------------------------
+END OF DOCUMENTATION
+-----------------------------------------
